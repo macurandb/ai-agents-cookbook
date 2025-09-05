@@ -1,4 +1,3 @@
-from idlelib.debugobj_r import remote_object_tree_item
 
 from langgraph.graph import StateGraph, END
 from langgraph.checkpoint.memory import MemorySaver
@@ -6,7 +5,7 @@ from langgraph.checkpoint.memory import MemorySaver
 from typing import TypedDict, Annotated
 import operator
 
-from langchain_core.messages import AnyMessage, SystemMessage, HumanMessage, ToolMessage
+from langchain_core.messages import AnyMessage, SystemMessage, ToolMessage
 
 
 # An agent State has that keep state of the agent while it answers a query
@@ -87,7 +86,7 @@ class OrderAgent:
 
         for tool in tool_calls:
             # Handle tool missing error
-            if not tool["name"] in self.tools:
+            if tool["name"] not in self.tools:
                 print(f"\n Unknown tool: {tool['name']}")
                 result = "Invalid tool found. Please retry"
             else:

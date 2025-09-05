@@ -22,8 +22,8 @@ help:
 	@echo "  run-chatbot      Run the Agentic Chatbot (order management)"
 	@echo "  run-summarizer   Run the Summarizer Chatbot (document summarization)"
 	@echo "  run-multi        Run the Multi-Agent Router (comprehensive system)"
-	@echo "  run-react        Run the ReAct Agent (reasoning + acting pattern)
-  run-react-graph  Run the ReAct Agent with LangGraph (advanced implementation)"
+	@echo "  run-react        Run the ReAct Agent (reasoning + acting pattern)"
+	@echo "  run-react-graph  Run the ReAct Agent with LangGraph (advanced implementation)"
 	@echo ""
 	@echo "Batch Commands:"
 	@echo "  run-all          Run all agents in sequence"

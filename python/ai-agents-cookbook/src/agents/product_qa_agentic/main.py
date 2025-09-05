@@ -1,6 +1,6 @@
 from langgraph.prebuilt import create_react_agent
 from langgraph.checkpoint.memory import MemorySaver
-from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
+from langchain_core.messages import SystemMessage
 from agents.product_qa_agentic.add_product_description import get_product_features
 from agents.product_qa_agentic.tools import get_laptop_price
 from agents.base import model

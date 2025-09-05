@@ -3,8 +3,7 @@ import uuid
 from agents.agentic_chatbot.tools import get_orders_details, update_quantity
 from agents.base import model
 from agents.agentic_chatbot.order_agent import OrderAgent
-from langchain_core.messages import SystemMessage, HumanMessage
-from IPython.display import Image
+from langchain_core.messages import HumanMessage
 
 system_prompt = """
    You are professional chatbot that manages orders for laptops sold by our company.

@@ -1,10 +1,9 @@
 from IPython.display import Image
 import os
-import uuid
 from agents.base import model
 from agents.summarizer_chatbot.summary_agent import SummaryAgent
 from langchain_community.document_loaders import PyPDFLoader
-from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
+from langchain_core.messages import HumanMessage
 
 if __name__ == "__main__":
     summarizer_prompt = """

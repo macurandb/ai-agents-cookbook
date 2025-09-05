@@ -17,7 +17,8 @@ print(tool.name)
 
 
 class AgentState(TypedDict):
-    messages : Annotated[list[AnyMessage], operator.add]
+    messages: Annotated[list[AnyMessage], operator.add]
+
 
 class Agent:
     def __init__(self, model, tools, system=""):
@@ -27,9 +28,7 @@ class Agent:
         graph.add_node("llm", self.call_openai)
         graph.add_node("action", self.take_action)
         graph.add_conditional_edges(
-            "llm",
-            self.exists_action,
-        {True: "action", False: END}
+            "llm", self.exists_action, {True: "action", False: END}
         )
 
         graph.add_edge("action", "llm")
@@ -39,11 +38,11 @@ class Agent:
         self.tools = model.bind_tools(tools)
 
     def exists_action(self, state: AgentState) -> bool:
-        result = state['messages'][-1]
-        return len(result.tool_calls)>0
+        result = state["messages"][-1]
+        return len(result.tool_calls) > 0
 
     def call_openai(self, state: AgentState):
-        messages = state['messages']
+        messages = state["messages"]
         if self.system:
             messages = [SystemMessage(content=self.system)] + messages
 
@@ -51,18 +50,20 @@ class Agent:
         return {"messages": [messages]}
 
     def take_action(self, state: AgentState):
-        tool_calls = state['messages'][-1].tool_calls
+        tool_calls = state["messages"][-1].tool_calls
         results = []
         for t in tool_calls:
             print(f"Calling: {t}")
-            if not t['name'] in self.tools:  # check for bad tool name from LLM
+            if t["name"] not in self.tools:  # check for bad tool name from LLM
                 print("\n ....bad tool name....")
                 result = "bad tool name, retry"  # instruct LLM to retry if bad
             else:
-                result = self.tools[t['name']].invoke(t['args'])
-            results.append(ToolMessage(tool_call_id=t['id'], name=t['name'], content=str(result)))
+                result = self.tools[t["name"]].invoke(t["args"])
+            results.append(
+                ToolMessage(tool_call_id=t["id"], name=t["name"], content=str(result))
+            )
         print("Back to the model!")
-        return {'messages': results}
+        return {"messages": results}
 
 
 prompt = """You are a smart research assistant. Use the search engine to look up information. \
@@ -71,17 +72,17 @@ Only look up information when you are sure of what you want. \
 If you need to look up some information before asking a follow up question, you are allowed to do that!
 """
 
-model = ChatOpenAI(model="gpt-5")  #reduce inference cost
+model = ChatOpenAI(model="gpt-5")  # reduce inference cost
 abot = Agent(model, [tool], system=prompt)
 
-#from IPython.display import Image
+# from IPython.display import Image
 
-#Image(abot.graph.get_graph().draw_png())
+# Image(abot.graph.get_graph().draw_png())
 
 messages = [HumanMessage(content="What is the weather in SF?")]
 result = abot.graph.invoke({"messages": messages})
-print(result['messages'][-1].content)
+print(result["messages"][-1].content)
 
 messages = [HumanMessage(content="What is the weather in SF and LA?")]
 result = abot.graph.invoke({"messages": messages})
-print(result['messages'][-1].content)
+print(result["messages"][-1].content)
