@@ -32,7 +32,7 @@ help:
 # Setup Commands
 install:
 	@echo "Installing dependencies..."
-	uv sync
+	cd python/ai-agents-cookbook && uv sync
 
 clean:
 	@echo "Cleaning cache and temporary files..."
@@ -43,58 +43,58 @@ clean:
 # Development Commands
 lint:
 	@echo "Running linting checks..."
-	uv run ruff check src/
+	cd python/ai-agents-cookbook && uv run ruff check src/
 
 format:
 	@echo "Formatting code..."
-	uv run ruff format src/
+	cd python/ai-agents-cookbook && uv run ruff format src/
 
 test:
 	@echo "Running tests..."
-	uv run pytest
+	cd python/ai-agents-cookbook && uv run pytest
 
 # Individual Agent Commands
 run-math:
 	@echo "Running Math Agent..."
 	@echo "This agent performs arithmetic operations (sum, product, subtract)"
 	@echo "=================================================="
-	uv run python -m agents.math_agent.main
+	cd python/ai-agents-cookbook && uv run python -m agents.math_agent.main
 
 run-product-qa:
 	@echo "Running Product Q&A Agent..."
 	@echo "This agent answers questions about laptop products and pricing"
 	@echo "=================================================="
-	uv run python -m agents.product_qa_agentic.main
+	cd python/ai-agents-cookbook && uv run python -m agents.product_qa_agentic.main
 
 run-chatbot:
 	@echo "Running Agentic Chatbot..."
 	@echo "This agent manages laptop orders (view details, update quantities)"
 	@echo "=================================================="
-	uv run python -m agents.agentic_chatbot.main
+	cd python/ai-agents-cookbook && uv run python -m agents.agentic_chatbot.main
 
 run-summarizer:
 	@echo "Running Summarizer Chatbot..."
 	@echo "This agent summarizes documents with reviewer feedback"
 	@echo "=================================================="
-	uv run python -m agents.summarizer_chatbot.main
+	cd python/ai-agents-cookbook && uv run python -m agents.summarizer_chatbot.main
 
 run-multi:
 	@echo "Running Multi-Agent Router..."
 	@echo "This agent routes queries to appropriate specialized agents"
 	@echo "=================================================="
-	uv run python -m agents.multi_agents.main
+	cd python/ai-agents-cookbook && uv run python -m agents.multi_agents.main
 
 run-react:
 	@echo "Running ReAct Agent..."
 	@echo "This agent demonstrates reasoning with actions and observations"
 	@echo "=================================================="
-	uv run python -m agents.react_agent_scratch.main
+	cd python/ai-agents-cookbook && uv run python -m agents.react_agent_scratch.main
 
 run-react-graph:
 	@echo "Running ReAct Agent with LangGraph..."
 	@echo "This agent demonstrates advanced ReAct pattern using LangGraph"
 	@echo "=================================================="
-	uv run python -m agents.react_agent_with_langgraph.main
+	cd python/ai-agents-cookbook && uv run python -m agents.react_agent_with_langgraph.main
 
 # Batch Commands
 run-all: run-math run-product-qa run-chatbot run-summarizer run-multi run-react run-react-graph
@@ -130,5 +130,5 @@ setup: check-env install
 # Development setup
 dev-setup: setup
 	@echo "Setting up development environment..."
-	uv add --dev pytest pytest-cov ruff mypy
+	cd python/ai-agents-cookbook && uv add --dev pytest pytest-cov ruff mypy
 	@echo "Development environment ready"
